@@ -25,6 +25,13 @@ dependencies {
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    // Acceptance tests: Gherkin scenarios run against the real bank simulator.
+    testImplementation platform('io.cucumber:cucumber-bom:7.14.0')
+    testImplementation 'io.cucumber:cucumber-java'
+    testImplementation 'io.cucumber:cucumber-spring'
+    testImplementation 'io.cucumber:cucumber-junit-platform-engine'
+    testImplementation 'org.junit.platform:junit-platform-suite'
 }
 
 // Compile against the Java 17 API even when a newer JDK runs the build, and treat every compiler

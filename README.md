@@ -148,6 +148,7 @@ Controller (@Valid) ──> PaymentGatewayService ──> AcquiringBankClient �
 | `AcquiringBankClientTest` | Slice (`MockRestServiceServer`) | Exact JSON sent to the bank, zero-padded expiry, handling of 200/400/503 |
 | `PaymentGatewayControllerTest` | Integration (`MockMvc`, mocked bank) | HTTP contract: status codes, JSON fields, no card data in responses, error handling |
 | `BankSimulatorEndToEndTest` | End-to-end (real simulator) | Odd → Authorized, even → Declined, 0 → 502, then retrieve. **Skipped automatically if the simulator is not running.** |
+| `features/*.feature` + `AcceptanceTestSuite` | Acceptance (Cucumber, real simulator) | Business-readable Given/When/Then scenarios for every outcome: authorized, declined, the last-digit rule as a table, bank unavailable, rejected, expired, retrieve, not found. Nothing mocked. HTML report: `build/reports/cucumber/report.html`. **Skipped automatically if the simulator is not running.** |
 
 ## What I would add for production
 
