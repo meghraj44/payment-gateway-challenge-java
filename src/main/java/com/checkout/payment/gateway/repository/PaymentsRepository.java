@@ -1,22 +1,17 @@
 package com.checkout.payment.gateway.repository;
 
-import com.checkout.payment.gateway.model.PostPaymentResponse;
-import java.util.HashMap;
+import com.checkout.payment.gateway.domain.Payment;
 import java.util.Optional;
 import java.util.UUID;
-import org.springframework.stereotype.Repository;
 
-@Repository
-public class PaymentsRepository {
+/**
+ * Stores processed payments. The service depends on this interface rather than on a storage
+ * technology, so a database-backed implementation can replace the in-memory one without changing
+ * the service.
+ */
+public interface PaymentsRepository {
 
-  private final HashMap<UUID, PostPaymentResponse> payments = new HashMap<>();
+  void add(Payment payment);
 
-  public void add(PostPaymentResponse payment) {
-    payments.put(payment.getId(), payment);
-  }
-
-  public Optional<PostPaymentResponse> get(UUID id) {
-    return Optional.ofNullable(payments.get(id));
-  }
-
+  Optional<Payment> get(UUID id);
 }
